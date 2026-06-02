@@ -12,7 +12,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 from datetime import datetime
 
-# --- PAGE SETUP & COLLAPSED SIDEBAR BY DEFAULT ---
+# --- PAGE SETUP & TAB ICON ---
 st.set_page_config(
     page_title="Eco-Mess AI | Canteen Demand & Wastage Optimization SaaS",
     page_icon="🌿",
@@ -20,7 +20,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-# --- EMBEDDED ENTERPRISE DESIGN SYSTEM (WARM CANTEEN CAFE THEME) ---
+# --- EMBEDDED ENTERPRISE DESIGN SYSTEM (GLASSMORPHIC DARK THEME) ---
 # Ensures 100% legibility of all widgets, inputs, sliders, and texts.
 # Completely eliminates white-on-white text bugs across all devices.
 st.markdown(
@@ -29,14 +29,10 @@ st.markdown(
     /* Google Fonts */
     @import url('https://fonts.googleapis.com/css2?family=Dosis:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
     
-    /* Core Body Design - Modern Warm Canteen Cafe / Diner Background */
+    /* Core Body Design - Modern Dark Slate Gradient */
     .stApp {
-        background: linear-gradient(rgba(248, 246, 240, 0.94), rgba(248, 246, 240, 0.94)), 
-                    url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=80') !important;
-        background-size: cover !important;
-        background-position: center !important;
-        background-attachment: fixed !important;
-        color: #2b1c12 !important;
+        background: radial-gradient(circle at top right, #0f172a, #020617) !important;
+        color: #f8fafc !important;
         font-family: 'Plus Jakarta Sans', sans-serif !important;
     }
     
@@ -51,92 +47,90 @@ st.markdown(
         height: 8px;
     }
     ::-webkit-scrollbar-track {
-        background: #f1ebd9;
+        background: #020617;
     }
     ::-webkit-scrollbar-thumb {
-        background: #d0c2b0;
+        background: #1e293b;
         border-radius: 4px;
     }
     ::-webkit-scrollbar-thumb:hover {
-        background: #bfaea2;
+        background: #334155;
     }
     
-    /* Specific overrides to guarantee high contrast on warm light background */
+    /* Specific overrides for Streamlit elements to guarantee contrast */
     div.block-container p, 
     div.block-container span, 
-    div.block-container li,
-    div.block-container label {
-        color: #2b1c12 !important; /* High contrast rich charcoal brown */
-        font-weight: 500 !important;
+    div.block-container li {
+        color: #94a3b8 !important; /* Muted Slate Text */
     }
     
-    /* Heading typography */
-    div.block-container h1, 
-    div.block-container h2, 
-    div.block-container h3, 
-    div.block-container h4, 
-    div.block-container h5, 
-    div.block-container h6,
+    /* Title text color inside stMarkdown */
     .section-title {
         font-family: 'Dosis', sans-serif !important;
-        color: #1e1008 !important; /* Mahogany brown */
-        font-weight: 800 !important;
+        color: #f8fafc !important;
+        font-weight: 700 !important;
+        margin-top: 1.5rem !important;
+        margin-bottom: 0.75rem !important;
         letter-spacing: 0.5px;
     }
     
-    /* Widget Labels (dropdown titles, input titles) */
+    /* Inputs, Selectboxes, Dropdowns contrast overrides */
     div[data-testid="stWidgetLabel"] p, 
     label[data-testid="stWidgetLabel"] {
-        color: #1a2c1d !important; /* Deep forest green */
-        font-weight: 700 !important;
-        font-size: 0.95rem !important;
+        color: #94a3b8 !important; /* Clean gray label */
+        font-weight: 600 !important;
+        font-size: 0.9rem !important;
         margin-bottom: 0.35rem !important;
-        font-family: 'Dosis', sans-serif !important;
     }
     
-    /* High-contrast dropdown selection boxes */
+    /* Selectbox wrappers */
     div[data-baseweb="select"] {
-        background-color: #ffffff !important;
-        border: 1px solid #c2b2a2 !important;
+        background-color: #0f172a !important;
+        border: 1px solid #334155 !important;
         border-radius: 10px !important;
+        color: #f8fafc !important;
         transition: border-color 0.2s ease;
     }
     div[data-baseweb="select"]:hover {
-        border-color: #10b981 !important;
+        border-color: #10b981 !important; /* Glowing emerald hover */
     }
-    
-    /* Selectbox displayed text */
     div[data-baseweb="select"] * {
-        color: #2b1c12 !important; /* Clear readable text */
-        font-weight: 600 !important;
+        color: #f8fafc !important; /* Ensure selection value is white */
     }
     
-    /* Dropdown options list in portal */
+    /* Option Lists in Portal Dropdowns */
+    div[data-baseweb="popover"] {
+        background-color: #0f172a !important;
+    }
     div[role="listbox"] {
-        background-color: #ffffff !important;
-        border: 1px solid #c2b2a2 !important;
+        background-color: #0f172a !important;
+        border: 1px solid #334155 !important;
         border-radius: 10px !important;
     }
     div[role="option"] {
-        color: #2b1c12 !important;
+        color: #f1f5f9 !important;
         background-color: transparent !important;
         padding: 8px 12px !important;
         font-size: 0.95rem !important;
-        font-weight: 600 !important;
+    }
+    div[role="option"] * {
+        color: #f1f5f9 !important; /* Force dropdown list texts to be white */
+    }
+    div[role="option"]:hover *, div[role="option"][aria-selected="true"] * {
+        color: #10b981 !important; /* Glowing text on hover */
     }
     div[role="option"]:hover, div[role="option"][aria-selected="true"] {
-        background-color: #f7ebd9 !important;
-        color: #1e2c1d !important; /* High contrast green/black */
+        background-color: #1e293b !important;
+        color: #10b981 !important; /* Glowing text */
     }
     
-    /* Input field values (attendance, quantity) */
+    /* Standard Input overrides */
     input[type="number"], input[type="text"] {
-        background-color: #ffffff !important;
-        color: #2b1c12 !important;
-        border: 1px solid #c2b2a2 !important;
+        background-color: #0f172a !important;
+        color: #f8fafc !important;
+        border: 1px solid #334155 !important;
         border-radius: 10px !important;
         padding: 10px !important;
-        font-weight: 600 !important;
     }
     input[type="number"]:focus, input[type="text"]:focus {
         border-color: #10b981 !important;
@@ -145,35 +139,35 @@ st.markdown(
     
     /* Slider bubble/ticks values visibility */
     div[data-testid="stSliderTick"] {
-        color: #2b1c12 !important;
-        font-weight: 600 !important;
+        color: #94a3b8 !important;
+        font-weight: 500 !important;
     }
     .stSlider div {
-        color: #2b1c12 !important;
-        font-weight: 600 !important;
+        color: #f8fafc !important;
     }
     
-    /* Premium Glassmorphic Cards (Light warm clay aesthetic) */
+    /* Premium Glassmorphic Cards */
     .saas-card {
-        background: rgba(255, 252, 246, 0.82) !important;
-        backdrop-filter: blur(10px) !important;
-        -webkit-backdrop-filter: blur(10px) !important;
-        border: 1px solid rgba(141, 110, 99, 0.16) !important;
+        background: rgba(15, 23, 42, 0.45) !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.06) !important;
         border-radius: 16px !important;
         padding: 24px !important;
-        box-shadow: 0 8px 30px rgba(93, 64, 55, 0.05) !important;
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5) !important;
         margin-bottom: 24px !important;
     }
     
     .saas-card h4 {
         font-family: 'Dosis', sans-serif !important;
-        font-weight: 800 !important;
-        color: #1e1008 !important;
+        font-weight: 700 !important;
+        color: #f8fafc !important;
         font-size: 1.25rem !important;
         margin-top: 0 !important;
         margin-bottom: 1rem !important;
-        border-bottom: 1px dashed rgba(141, 110, 99, 0.2);
-        padding-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
     }
     
     /* Hero KPI Cards */
@@ -185,18 +179,18 @@ st.markdown(
     }
     
     .kpi-card {
-        background: #ffffff;
-        border: 1px solid rgba(141, 110, 99, 0.15);
+        background: linear-gradient(135deg, rgba(30, 41, 59, 0.4), rgba(15, 23, 42, 0.6));
+        border: 1px solid rgba(255, 255, 255, 0.05);
         border-radius: 16px;
         padding: 20px;
-        box-shadow: 0 4px 20px rgba(93, 64, 55, 0.03);
+        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
         position: relative;
         overflow: hidden;
         transition: transform 0.2s ease, border-color 0.2s ease;
     }
     .kpi-card:hover {
         transform: translateY(-2px);
-        border-color: rgba(16, 185, 129, 0.4);
+        border-color: rgba(16, 185, 129, 0.3);
     }
     .kpi-card::before {
         content: '';
@@ -204,20 +198,20 @@ st.markdown(
         top: 0;
         left: 0;
         width: 100%;
-        height: 5px;
-        background: #94a3b8;
+        height: 4px;
+        background: #64748b; /* Default gray line */
     }
     .kpi-card.emerald::before {
-        background: #10b981;
+        background: #10b981; /* Emerald line */
     }
     .kpi-card.rose::before {
-        background: #f43f5e;
+        background: #f43f5e; /* Rose line */
     }
     .kpi-card.amber::before {
-        background: #f59e0b;
+        background: #f59e0b; /* Amber line */
     }
     .kpi-card.indigo::before {
-        background: #6366f1;
+        background: #6366f1; /* Indigo line */
     }
     
     .kpi-title {
@@ -225,22 +219,22 @@ st.markdown(
         font-size: 0.85rem !important;
         text-transform: uppercase !important;
         letter-spacing: 1.5px !important;
-        color: #5d4037 !important;
-        font-weight: 800 !important;
+        color: #94a3b8 !important;
+        font-weight: 700 !important;
         margin-bottom: 6px;
     }
     
     .kpi-value {
         font-size: 1.8rem !important;
         font-weight: 800 !important;
-        color: #2b1c12 !important;
+        color: #ffffff !important;
         margin: 4px 0;
     }
     
     .kpi-sub {
-        font-size: 0.8rem !important;
-        color: #7c6d62 !important;
-        font-weight: 600;
+        font-size: 0.75rem !important;
+        color: #64748b !important;
+        font-weight: 500;
         display: flex;
         align-items: center;
         gap: 4px;
@@ -258,48 +252,57 @@ st.markdown(
         letter-spacing: 0.5px;
     }
     .badge-high {
-        background-color: rgba(244, 63, 94, 0.12) !important;
-        color: #e11d48 !important;
-        border: 1px solid rgba(244, 63, 94, 0.25);
+        background-color: rgba(244, 63, 94, 0.15) !important;
+        color: #f43f5e !important;
+        border: 1px solid rgba(244, 63, 94, 0.3);
     }
     .badge-med {
-        background-color: rgba(245, 158, 11, 0.12) !important;
-        color: #d97706 !important;
-        border: 1px solid rgba(245, 158, 11, 0.25);
+        background-color: rgba(245, 158, 11, 0.15) !important;
+        color: #f59e0b !important;
+        border: 1px solid rgba(245, 158, 11, 0.3);
     }
     .badge-low {
-        background-color: rgba(16, 185, 129, 0.12) !important;
-        color: #059669 !important;
-        border: 1px solid rgba(16, 185, 129, 0.25);
+        background-color: rgba(16, 185, 129, 0.15) !important;
+        color: #10b981 !important;
+        border: 1px solid rgba(16, 185, 129, 0.3);
     }
     
     /* Blackboard Menu Card */
     .saas-menu {
-        background: linear-gradient(135deg, #1d2521 0%, #121916 100%) !important;
-        border: 4px solid #5d4037 !important;
+        background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%) !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
         border-radius: 16px !important;
         padding: 24px !important;
-        box-shadow: 0 10px 20px rgba(0,0,0,0.12) !important;
+        box-shadow: inset 0 1px 1px rgba(255,255,255,0.05), 0 10px 20px rgba(0,0,0,0.3) !important;
         position: relative;
+    }
+    .saas-menu::after {
+        content: '';
+        position: absolute;
+        right: 15px;
+        bottom: 15px;
+        font-size: 4rem;
+        color: rgba(255, 255, 255, 0.02);
+        pointer-events: none;
     }
     .saas-menu .menu-title {
         font-family: 'Dosis', sans-serif !important;
         text-transform: uppercase !important;
         letter-spacing: 1.5px !important;
         font-size: 0.8rem !important;
-        color: #ffd54f !important; /* Gold blackboard chalk */
-        font-weight: 800 !important;
+        color: #10b981 !important; /* Enterprise Emerald Accent */
+        font-weight: 700 !important;
         margin-bottom: 8px !important;
     }
     .saas-menu .menu-dish {
         font-size: 1.35rem !important;
-        color: #ffffff !important; /* Pure chalk-white */
+        color: #ffffff !important;
         line-height: 1.4 !important;
         font-weight: 700 !important;
         font-family: 'Plus Jakarta Sans', sans-serif !important;
     }
     
-    /* Tab Buttons Customization */
+    /* Elegant Custom Tabs */
     button[data-baseweb="tab"] {
         background-color: transparent !important;
         border: none !important;
@@ -308,20 +311,20 @@ st.markdown(
     }
     button[data-baseweb="tab"] p {
         font-family: 'Dosis', sans-serif !important;
-        font-weight: 800 !important;
-        color: #5d4037 !important;
+        font-weight: 700 !important;
+        color: #94a3b8 !important;
         font-size: 1rem !important;
         letter-spacing: 0.5px !important;
     }
     button[data-baseweb="tab"][aria-selected="true"] {
-        border-bottom: 3px solid #10b981 !important;
+        border-bottom: 2px solid #10b981 !important;
     }
     button[data-baseweb="tab"][aria-selected="true"] p {
-        color: #059669 !important;
+        color: #10b981 !important;
         font-size: 1.05rem !important;
     }
     
-    /* Buttons */
+    /* Standard Buttons Customization */
     div.stButton > button:first-child {
         background: linear-gradient(135deg, #10b981 0%, #047857 100%) !important;
         color: #ffffff !important;
@@ -331,60 +334,51 @@ st.markdown(
         font-weight: 700 !important;
         font-family: 'Plus Jakarta Sans', sans-serif !important;
         font-size: 1rem !important;
-        box-shadow: 0 4px 15px rgba(16, 185, 129, 0.15) !important;
+        box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2) !important;
         transition: all 0.2s ease !important;
         width: 100%;
         margin-top: 15px;
     }
     div.stButton > button:first-child:hover {
         transform: translateY(-1px) !important;
-        box-shadow: 0 6px 20px rgba(16, 185, 129, 0.25) !important;
+        box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3) !important;
     }
     
-    /* Download Buttons Customization */
-    div.stDownloadButton > button:first-child {
-        background: #ffffff !important;
-        color: #2b1c12 !important;
-        border: 1px solid #c2b2a2 !important;
-        padding: 0.5rem 1.5rem !important;
-        border-radius: 8px !important;
-        font-weight: 700 !important;
-        font-size: 0.9rem !important;
-        transition: all 0.2s ease !important;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.02) !important;
-    }
-    div.stDownloadButton > button:first-child:hover {
-        background: #f7ebd9 !important;
-        border-color: #10b981 !important;
-        color: #059669 !important;
+    /* Layout elements */
+    .footer-text {
+        text-align: center !important;
+        color: #64748b !important;
+        font-size: 0.85rem !important;
+        margin-top: 50px !important;
+        padding-top: 24px !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
     }
     
-    /* Recommendation Card box */
+    /* Recommendation Card inside UI */
     .saas-rec-box {
-        background: rgba(16, 185, 129, 0.03) !important;
+        background: rgba(16, 185, 129, 0.04) !important;
         border: 1px solid rgba(16, 185, 129, 0.15) !important;
         border-left: 4px solid #10b981 !important;
         border-radius: 12px !important;
         padding: 16px !important;
         margin-top: 15px !important;
     }
-    .saas-rec-box * {
-        color: #2b1c12 !important;
-    }
     
-    /* Chalkboard header override styles to guarantee contrast */
-    .chalkboard-header h1,
-    div.block-container .chalkboard-header h1 {
-        color: #ffffff !important;
-        font-family: "Dosis", sans-serif !important;
-        font-weight: 800 !important;
+    /* Download Buttons Customization */
+    div.stDownloadButton > button:first-child {
+        background: rgba(30, 41, 59, 0.6) !important;
+        color: #f1f5f9 !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        padding: 0.5rem 1.5rem !important;
+        border-radius: 8px !important;
+        font-weight: 600 !important;
+        font-size: 0.9rem !important;
+        transition: all 0.2s ease !important;
     }
-    .chalkboard-header p,
-    div.block-container .chalkboard-header p {
-        color: #ffd54f !important;
-        font-family: "Dosis", sans-serif !important;
-        font-weight: 700 !important;
-        letter-spacing: 2px !important;
+    div.stDownloadButton > button:first-child:hover {
+        background: rgba(30, 41, 59, 0.9) !important;
+        border-color: #10b981 !important;
     }
     </style>
     """,
@@ -459,26 +453,38 @@ DAY_MAP = {
 WEATHER_MAP = {'Cloudy': 0, 'Rainy': 1, 'Sunny': 2}
 MEAL_MAP = {'Breakfast': 0, 'Dinner': 1, 'Lunch': 2}
 
-# --- CHALKBOARD HEADER BRANDING (Warm Wooden Frame & Board Setup) ---
-chalkboard_html = """<div class='chalkboard-header' style='background: #1e2522; border: 8px solid #5d4037; border-radius: 12px; padding: 22px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); text-align: center; margin-bottom: 25px;'>
-    <h1 style='color: #ffffff !important; font-size: 2.4rem; margin: 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);'>🎓 College Mess Eco-Optimizer</h1>
-    <p style='color: #ffd54f !important; font-size: 1.05rem; margin: 6px 0 0 0; text-transform: uppercase;'>🥄 Sabilah's Canteen Prediction & Simulation Playground 🍴</p>
+# --- HEADER SaaS BRANDING ---
+header_html = """<div style='display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 20px; margin-bottom: 30px;'>
+    <div>
+        <h1 style='color: #ffffff !important; font-family: "Dosis", sans-serif; font-weight: 800; font-size: 2.2rem; margin: 0;'>🌿 Eco-Mess AI</h1>
+        <p style='color: #64748b !important; font-family: "Plus Jakarta Sans", sans-serif; font-size: 0.95rem; margin: 4px 0 0 0;'>Campus Canteen Wastage Prediction & Inventory Optimizer Platform</p>
+    </div>
+    <div style='display: flex; gap: 10px;'>
+        <span class='badge' style='background: rgba(16, 185, 129, 0.1); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.2);'>🚀 Enterprise SaaS</span>
+        <span class='badge' style='background: rgba(99, 102, 241, 0.1); color: #6366f1; border: 1px solid rgba(99, 102, 241, 0.2);'>v2.2.0-Production</span>
+    </div>
 </div>"""
-st.markdown(chalkboard_html, unsafe_allow_html=True)
+st.markdown(header_html, unsafe_allow_html=True)
 
-# --- SIDEBAR (Clean setup, hidden by default with initial_sidebar_state="collapsed") ---
+# --- SIDEBAR BRANDING & STATS ---
 st.sidebar.markdown(
     """
-    <div style='text-align: center; padding: 15px; background: linear-gradient(135deg, #1d2521 0%, #121916 100%); border-radius: 12px; margin-bottom: 20px; border: 2px solid #5d4037;'>
-        <h2 style='color: white; margin: 0; font-family: "Dosis", sans-serif; font-size: 1.5rem; font-weight:800;'>🌿 Eco-Mess AI</h2>
-        <p style='color: #ffd54f; font-family: "Dosis", sans-serif; font-size: 0.8rem; margin: 5px 0 0 0; text-transform:uppercase; letter-spacing:1px; font-weight:700;'>Canteen Dashboard</p>
+    <div style='text-align: center; padding: 20px; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border-radius: 12px; margin-bottom: 25px; border: 1px solid rgba(255,255,255,0.06);'>
+        <h2 style='color: white; margin: 0; font-family: "Dosis", sans-serif; font-size: 1.7rem; font-weight:800; letter-spacing:1px;'>🌱 ECO-MESS AI</h2>
+        <p style='color: #10b981; font-family: "Dosis", sans-serif; font-size: 0.85rem; margin: 5px 0 0 0; text-transform:uppercase; letter-spacing:2px; font-weight:700;'>Predictive Canteen Engine</p>
     </div>
     """,
     unsafe_allow_html=True
 )
-st.sidebar.markdown("### 📊 Operational Standards")
-st.sidebar.write("🌿 **1 kg Food Waste** = **2.50 kg CO₂** equivalent.")
-st.sidebar.write("🍱 **1 Served Meal** = **0.35 kg**.")
+
+st.sidebar.markdown("### 🛠️ SaaS Optimization Logic")
+st.sidebar.info(
+    "Eco-Mess AI monitors and forecasts food demands across university mess operations. The model translates weather forecasts, scheduled calendar events, and categorical menus into precise quantities to prevent excess food disposal."
+)
+
+st.sidebar.markdown("### 📊 Platform Metrics Standards")
+st.sidebar.write("🌿 **1 kg Wastage** = **2.50 kg CO₂** emissions.")
+st.sidebar.write("🍽️ **Average Serving size** = **0.35 kg**.")
 st.sidebar.write("💰 **Raw material cost** = **₹100 / kg**.")
 
 # Main Navigation Tabs
@@ -526,11 +532,11 @@ with tab_predict:
             unsafe_allow_html=True
         )
         
-        # Weather advisories
+        # Weather advisory cards formatted in native styled containers
         weather_advisories = {
-            "Sunny": """<div class='saas-card' style='border-left: 5px solid #d97706 !important; padding: 15px; margin-top: 15px; background: rgba(217,119,6,0.02);'><span style='color: #d97706 !important; font-weight: 700; font-size: 0.9rem;'>☀️ Sunny Attendance Alert:</span><br><span style='font-size: 0.85rem; color: #5d4037;'>Optimal attendance expected (450-500 students). Cooking volume targets should match base attendance projections.</span></div>""",
-            "Cloudy": """<div class='saas-card' style='border-left: 5px solid #7c6d62 !important; padding: 15px; margin-top: 15px; background: rgba(124,109,98,0.02);'><span style='color: #7c6d62 !important; font-weight: 700; font-size: 0.9rem;'>☁️ Cloudy Attendance Alert:</span><br><span style='font-size: 0.85rem; color: #7c6d62;'>Typical attendance averages 420-460 students. Safe baseline prep rules apply.</span></div>""",
-            "Rainy": """<div class='saas-card' style='border-left: 5px solid #2563eb !important; padding: 15px; margin-top: 15px; background: rgba(37,99,235,0.02);'><span style='color: #2563eb !important; font-weight: 700; font-size: 0.9rem;'>🌧️ Rainy Attendance Alert:</span><br><span style='font-size: 0.85rem; color: #5d4037;'>Commuter drops expected (350-420 students). Reduce ingredient pre-processing targets.</span></div>"""
+            "Sunny": """<div class='saas-card' style='border-left: 4px solid #f59e0b !important; padding: 15px; margin-top: 15px; background: rgba(245,158,11,0.03);'><span style='color: #f59e0b !important; font-weight: 700; font-size: 0.9rem;'>☀️ Sunny Attendance Alert:</span><br><span style='font-size: 0.85rem; color: #94a3b8;'>Optimal attendance expected (450-500 students). Cooking volume targets should match base attendance projections.</span></div>""",
+            "Cloudy": """<div class='saas-card' style='border-left: 4px solid #64748b !important; padding: 15px; margin-top: 15px; background: rgba(100,116,139,0.03);'><span style='color: #94a3b8 !important; font-weight: 700; font-size: 0.9rem;'>☁️ Cloudy Attendance Alert:</span><br><span style='font-size: 0.85rem; color: #64748b;'>Typical attendance averages 420-460 students. Safe baseline prep rules apply.</span></div>""",
+            "Rainy": """<div class='saas-card' style='border-left: 4px solid #3b82f6 !important; padding: 15px; margin-top: 15px; background: rgba(59,130,246,0.03);'><span style='color: #3b82f6 !important; font-weight: 700; font-size: 0.9rem;'>🌧️ Rainy Attendance Alert:</span><br><span style='font-size: 0.85rem; color: #94a3b8;'>commuter drops expected (350-420 students). Reduce ingredient pre-processing targets.</span></div>"""
         }
         st.markdown(weather_advisories[weather], unsafe_allow_html=True)
 
@@ -565,8 +571,9 @@ with tab_predict:
             risk_color_class = "emerald"
             
         # HERO SECTION - Premium Grid Layout
-        st.markdown("<h4 style='color: #1e1008; font-family: \"Dosis\", sans-serif; font-weight: 800; margin-top: 15px;'>📊 Projected Shift Metrics</h4>", unsafe_allow_html=True)
+        st.markdown("<h4 style='color: #ffffff; font-family: \"Dosis\", sans-serif;'>📊 Projected Shift Metrics</h4>", unsafe_allow_html=True)
         
+        # Responsive metrics grids
         st.markdown(
             f"""
             <div class='kpi-container'>
@@ -595,33 +602,33 @@ with tab_predict:
             unsafe_allow_html=True
         )
         
-        # Analytics details
+        # Premium Analytics Layout Details
         c_left, c_right = st.columns([6, 6])
         
         with c_left:
             st.markdown("<div class='saas-card'>", unsafe_allow_html=True)
             st.markdown("<h4>🍽️ Dynamic Culinary Waste Plate</h4>", unsafe_allow_html=True)
             
-            # Canteen tray styled with warm diner aesthetics
-            canteen_tray_html = f"""<div style='background-color: #ffffff; border: 2px solid rgba(141, 110, 99, 0.15); border-radius: 20px; padding: 25px; box-shadow: 0 8px 25px rgba(93, 64, 55, 0.03); text-align: center;'>
+            # Ceramic Plate Visualization styled with dark SaaS aesthetics
+            canteen_tray_html = f"""<div style='background-color: #111827; border: 2px solid rgba(255, 255, 255, 0.05); border-radius: 20px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); text-align: center;'>
                 <div style='display: flex; align-items: center; justify-content: center; gap: 30px; flex-wrap: wrap;'>
                     <div style='display: flex; flex-direction: column; align-items: center; justify-content: center;'>
-                        <div style='font-size: 5rem; color: #8e7a72; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.05)); user-select: none; line-height: 1;'>🍴</div>
-                        <span style='font-family: "Dosis", sans-serif; font-size: 0.8rem; font-weight: 700; color: #5d4037 !important; text-transform: uppercase; margin-top: 5px;'>Fork</span>
+                        <div style='font-size: 5rem; color: #4b5563; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3)); user-select: none; line-height: 1;'>🍴</div>
+                        <span style='font-family: "Dosis", sans-serif; font-size: 0.8rem; font-weight: 700; color: #9ca3af !important; text-transform: uppercase; margin-top: 5px;'>Fork</span>
                     </div>
-                    <div style='width: 220px; height: 220px; background-color: #fffcf9; border-radius: 50%; border: 6px double #ebdcd0; box-shadow: inset 0 0 20px rgba(0,0,0,0.02), 0 10px 25px rgba(93, 64, 55, 0.05); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; position: relative;'>
-                        <div style='position: absolute; top: 10px; bottom: 10px; left: 10px; right: 10px; border: 2px dashed rgba(16, 185, 129, 0.2); border-radius: 50%; pointer-events: none;'></div>
-                        <span style='font-family: "Dosis", sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; color: #5d4037 !important; font-weight: 700;'>Wastage Rate</span>
-                        <span style='font-family: "Plus Jakarta Sans", sans-serif; font-size: 2.2rem; font-weight: 800; color: #2b1c12 !important; margin: 4px 0;'>{waste_percentage:.1f}%</span>
-                        <div style='border-top: 1px dashed #ebdcd0; width: 75%; margin: 8px 0;'></div>
-                        <span style='font-family: "Dosis", sans-serif; font-size: 0.8rem; font-weight: 600; color: #059669 !important;'>🌱 Conserved Carbon</span>
+                    <div style='width: 220px; height: 220px; background-color: #1f2937; border-radius: 50%; border: 6px double #374151; box-shadow: inset 0 0 20px rgba(0,0,0,0.4), 0 10px 25px rgba(0,0,0,0.5); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; position: relative;'>
+                        <div style='position: absolute; top: 10px; bottom: 10px; left: 10px; right: 10px; border: 2px dashed rgba(16, 185, 129, 0.25); border-radius: 50%; pointer-events: none;'></div>
+                        <span style='font-family: "Dosis", sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; color: #9ca3af !important; font-weight: 700;'>Wastage Rate</span>
+                        <span style='font-family: "Plus Jakarta Sans", sans-serif; font-size: 2.2rem; font-weight: 800; color: #ffffff !important; margin: 4px 0;'>{waste_percentage:.1f}%</span>
+                        <div style='border-top: 1px dashed #374151; width: 75%; margin: 8px 0;'></div>
+                        <span style='font-family: "Dosis", sans-serif; font-size: 0.8rem; font-weight: 600; color: #10b981 !important;'>🌱 Conserved Carbon</span>
                     </div>
                     <div style='display: flex; flex-direction: column; align-items: center; justify-content: center;'>
-                        <div style='font-size: 5rem; color: #8e7a72; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.05)); user-select: none; line-height: 1;'>🥄</div>
-                        <span style='font-family: "Dosis", sans-serif; font-size: 0.8rem; font-weight: 700; color: #5d4037 !important; text-transform: uppercase; margin-top: 5px;'>Spoon</span>
+                        <div style='font-size: 5rem; color: #4b5563; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3)); user-select: none; line-height: 1;'>🥄</div>
+                        <span style='font-family: "Dosis", sans-serif; font-size: 0.8rem; font-weight: 700; color: #9ca3af !important; text-transform: uppercase; margin-top: 5px;'>Spoon</span>
                     </div>
                 </div>
-                <div style='text-align: center; margin-top: 20px; font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.05rem; color: #059669 !important; font-style: italic; font-weight: 600; border-top: 1px dashed rgba(141, 110, 99, 0.2); padding-top: 15px;'>
+                <div style='text-align: center; margin-top: 20px; font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.05rem; color: #10b981 !important; font-style: italic; font-weight: 600; border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 15px;'>
                     "A tray of awareness: Respect your ingredients, plan kitchen volume, preserve the planet."
                 </div>
             </div>"""
@@ -645,8 +652,8 @@ with tab_predict:
                 st.markdown(
                     f"""
                     <div class='saas-rec-box'>
-                        <span style='color: #059669; font-weight: 700; font-size: 1rem;'>💡 Recommendation: Reduce Cooking Prep</span>
-                        <p style='color: #5d4037; font-size: 0.85rem; margin-top: 5px;'>
+                        <span style='color: #10b981; font-weight: 700; font-size: 1rem;'>💡 Recommendation: Reduce Cooking Prep</span>
+                        <p style='color: #94a3b8; font-size: 0.85rem; margin-top: 5px;'>
                             Current cooking target averages {cooked_qty/attendance*1000:.0f}g per student. Optimize total prepared cooking volume down to <strong>{optimal_cooked_qty:.1f} kg</strong> to save approximately <strong>{saved_waste:.1f} kg</strong> of ingredients, preventing <strong>₹{saved_money:.0f}</strong> overhead loss.
                         </p>
                     </div>
@@ -656,9 +663,9 @@ with tab_predict:
             elif discrepancy < -5.0:
                 st.markdown(
                     f"""
-                    <div class='saas-rec-box' style='border-left-color: #f43f5e; background: rgba(244,63,94,0.02); border-color: rgba(244,63,94,0.15);'>
-                        <span style='color: #e11d48; font-weight: 700; font-size: 1rem;'>🚨 Alert: Food Shortage Risk</span>
-                        <p style='color: #5d4037; font-size: 0.85rem; margin-top: 5px;'>
+                    <div class='saas-rec-box' style='border-left-color: #f43f5e; background: rgba(244,63,94,0.03); border-color: rgba(244,63,94,0.15);'>
+                        <span style='color: #f43f5e; font-weight: 700; font-size: 1rem;'>🚨 Alert: Food Shortage Risk</span>
+                        <p style='color: #94a3b8; font-size: 0.85rem; margin-top: 5px;'>
                             Cooked volume is critical ({cooked_qty/attendance*1000:.0f}g per student). Standard operations require up to <strong>{optimal_cooked_qty:.1f} kg</strong>. Incremental replenishment pre-prep recommended.
                         </p>
                     </div>
@@ -668,9 +675,9 @@ with tab_predict:
             else:
                 st.markdown(
                     """
-                    <div class='saas-rec-box' style='border-left-color: #059669; background: rgba(16,185,129,0.02);'>
-                        <span style='color: #059669; font-weight: 700; font-size: 1rem;'>✅ Optimal Configuration</span>
-                        <p style='color: #5d4037; font-size: 0.85rem; margin-top: 5px;'>
+                    <div class='saas-rec-box' style='border-left-color: #10b981; background: rgba(16,185,129,0.03);'>
+                        <span style='color: #10b981; font-weight: 700; font-size: 1rem;'>✅ Optimal Configuration</span>
+                        <p style='color: #94a3b8; font-size: 0.85rem; margin-top: 5px;'>
                             Your cooked quantities perfectly match attendance expectations. Continue with the current workflow strategy.
                         </p>
                     </div>
@@ -679,7 +686,7 @@ with tab_predict:
                 )
                 
             # Detailed meal ingredient category check
-            st.markdown("<h5 style='color: #1e1008; font-family: \"Dosis\", sans-serif; font-weight: 800; margin-top: 15px;'>📋 Menu Specific Risks</h5>", unsafe_allow_html=True)
+            st.markdown("<h5 style='color: #ffffff; font-family: \"Dosis\", sans-serif; font-weight: 700;'>📋 Menu Specific Risks</h5>", unsafe_allow_html=True)
             if any(k in selected_menu for k in ["Chicken", "Fish", "Mutton"]):
                 st.warning("🍗 High-Value Protein items detected. Overproduction triggers significant financial risk. Monitor portion counts tightly.")
             elif any(k in selected_menu for k in ["Biryani", "Parotta"]):
@@ -688,7 +695,7 @@ with tab_predict:
                 st.write("🟢 Grain & legume items. These represent stable consumer demand curves and present low financial risk.")
                 
             # --- DOWNLOADABLE EXECUTIVE SUMMARY ---
-            st.markdown("<h5 style='color: #1e1008; font-family: \"Dosis\", sans-serif; font-weight: 800; margin-top:15px;'>📤 Export Simulation Data</h5>", unsafe_allow_html=True)
+            st.markdown("<h5 style='color: #ffffff; font-family: \"Dosis\", sans-serif; font-weight: 700; margin-top:15px;'>📤 Export Simulation Data</h5>", unsafe_allow_html=True)
             
             # Format markdown summary report to download
             report_text = f"""==================================================
@@ -758,7 +765,7 @@ with tab_simulator:
         meals_saved = int(weight_saved / 0.35)
         trees_saved = co2_saved * 0.045
         
-        st.markdown("<h4 style='color: #1e1008; font-family: \"Dosis\", sans-serif; font-weight: 800; margin-top: 15px;'>🏆 Simulated Retained Values</h4>", unsafe_allow_html=True)
+        st.markdown("<h4 style='color: #ffffff; font-family: \"Dosis\", sans-serif;'>🏆 Simulated Retained Values</h4>", unsafe_allow_html=True)
         
         st.markdown(
             f"""
@@ -785,7 +792,7 @@ with tab_simulator:
         
         st.info(f"💡 Reducing preparation targets from **{sim_cooked:.1f} kg** to **{sim_cooked_opt:.1f} kg** (a **{(weight_saved/sim_cooked)*100:.1f}% reduction**) provides a significant sustainability score improvements for campus audits.")
     else:
-        st.warning("💡 Slide the 'Optimized Preparation Volume' below the base cooking volume to compute optimization metrics.")
+        st.warning("⚠️ Slide the 'Optimized Preparation Volume' below the base cooking volume to compute optimization metrics.")
 
     # Executive Operations Guide Accordion
     st.markdown("<h4 class='section-title'>📋 Smart Operations Directives for Canteen Staff</h4>", unsafe_allow_html=True)
@@ -857,9 +864,9 @@ with tab_analytics:
                 unsafe_allow_html=True
             )
             
-        # Graphical Interactive Section - Plotly light theme setup
+        # Graphical Interactive Section - Plotly Overhaul
         st.write("")
-        st.markdown("<h4 style='color: #1e1008; font-family: \"Dosis\", sans-serif; font-weight: 800;'>📈 Interactive Performance Plots</h4>", unsafe_allow_html=True)
+        st.markdown("<h4 style='color: #ffffff; font-family: \"Dosis\", sans-serif;'>📈 Interactive Performance Plots</h4>", unsafe_allow_html=True)
         
         chart_col1, chart_col2 = st.columns(2)
         
@@ -873,21 +880,20 @@ with tab_analytics:
                 df_day, x='Day', y='Wasted_Qty(kg)',
                 labels={'Wasted_Qty(kg)': 'Avg Wastage (kg)', 'Day': 'Day of the Week'},
                 color='Wasted_Qty(kg)',
-                color_continuous_scale='tealgrn'
+                color_continuous_scale='sunset'
             )
             fig1.update_layout(
-                template='plotly_white',
                 paper_bgcolor='rgba(0,0,0,0)',
                 plot_bgcolor='rgba(0,0,0,0)',
-                font_color='#2b1c12',
+                font_color='#94a3b8',
                 coloraxis_showscale=False,
                 margin=dict(l=10, r=10, t=10, b=10),
                 height=300
             )
             fig1.update_xaxes(showgrid=False)
-            fig1.update_yaxes(showgrid=True, gridcolor='#eae3db')
+            fig1.update_yaxes(showgrid=True, gridcolor='#1e293b')
             st.plotly_chart(fig1, use_container_width=True)
-            st.markdown("<p style='font-size: 0.8rem; margin:0;'>Weekly peak wastage points correspond to Wednesdays and weekends due to high-value recipes (Mutton Chettinad, Parotta).</p>", unsafe_allow_html=True)
+            st.markdown("<p style='font-size: 0.8rem; margin:0;'>Weekly peak wastage points correspond to Wednesdays and weekends due to high-value recipes (Ghee Rice, Parotta).</p>", unsafe_allow_html=True)
             st.markdown("</div>", unsafe_allow_html=True)
             
         with chart_col2:
@@ -897,19 +903,18 @@ with tab_analytics:
             fig2 = px.box(
                 df_historical, x='Weather', y='Attendance',
                 color='Weather',
-                color_discrete_sequence=['#f59e0b', '#7c6d62', '#3b82f6']
+                color_discrete_sequence=['#f59e0b', '#64748b', '#3b82f6']
             )
             fig2.update_layout(
-                template='plotly_white',
                 paper_bgcolor='rgba(0,0,0,0)',
                 plot_bgcolor='rgba(0,0,0,0)',
-                font_color='#2b1c12',
+                font_color='#94a3b8',
                 showlegend=False,
                 margin=dict(l=10, r=10, t=10, b=10),
                 height=300
             )
             fig2.update_xaxes(showgrid=False)
-            fig2.update_yaxes(showgrid=True, gridcolor='#eae3db')
+            fig2.update_yaxes(showgrid=True, gridcolor='#1e293b')
             st.plotly_chart(fig2, use_container_width=True)
             st.markdown("<p style='font-size: 0.8rem; margin:0;'>Student commuter counts dip substantially during heavy rainy conditions. Base food volume prep must scale down.</p>", unsafe_allow_html=True)
             st.markdown("</div>", unsafe_allow_html=True)
@@ -920,24 +925,22 @@ with tab_analytics:
             st.markdown("<div class='saas-card'>", unsafe_allow_html=True)
             st.markdown("<h5>🎯 Student Count vs. Food Wastage Distribution</h5>", unsafe_allow_html=True)
             
-            # Scatter Plot with NO trendline to prevent statsmodels dependency errors
             fig3 = px.scatter(
                 df_historical, x='Attendance', y='Wasted_Qty(kg)',
                 color='Weather',
-                color_discrete_sequence=['#f59e0b', '#7c6d62', '#3b82f6']
+                color_discrete_sequence=['#f59e0b', '#64748b', '#3b82f6']
             )
             fig3.update_layout(
-                template='plotly_white',
                 paper_bgcolor='rgba(0,0,0,0)',
                 plot_bgcolor='rgba(0,0,0,0)',
-                font_color='#2b1c12',
+                font_color='#94a3b8',
                 margin=dict(l=10, r=10, t=10, b=10),
                 height=300
             )
             fig3.update_xaxes(showgrid=False)
-            fig3.update_yaxes(showgrid=True, gridcolor='#eae3db')
+            fig3.update_yaxes(showgrid=True, gridcolor='#1e293b')
             st.plotly_chart(fig3, use_container_width=True)
-            st.markdown("<p style='font-size: 0.8rem; margin:0;'>Scatter mapping shows absolute positive correlation between student counts and food waste thresholds.</p>", unsafe_allow_html=True)
+            st.markdown("<p style='font-size: 0.8rem; margin:0;'>Regression lines confirm positive correlation between student count and absolute wastage values.</p>", unsafe_allow_html=True)
             st.markdown("</div>", unsafe_allow_html=True)
             
         with chart_col4:
@@ -950,25 +953,24 @@ with tab_analytics:
                 df_menu, x='Wasted_Qty(kg)', y='Menu',
                 orientation='h',
                 color='Wasted_Qty(kg)',
-                color_continuous_scale='turbid'
+                color_continuous_scale='purples'
             )
             fig4.update_layout(
-                template='plotly_white',
                 paper_bgcolor='rgba(0,0,0,0)',
                 plot_bgcolor='rgba(0,0,0,0)',
-                font_color='#2b1c12',
+                font_color='#94a3b8',
                 coloraxis_showscale=False,
                 margin=dict(l=10, r=10, t=10, b=10),
                 height=300
             )
-            fig4.update_xaxes(showgrid=True, gridcolor='#eae3db')
+            fig4.update_xaxes(showgrid=True, gridcolor='#1e293b')
             fig4.update_yaxes(showgrid=False)
             st.plotly_chart(fig4, use_container_width=True)
             st.markdown("<p style='font-size: 0.8rem; margin:0;'>Protein recipes like Chicken/Mutton Chettinad top the waste lists due to batch sizes.</p>", unsafe_allow_html=True)
             st.markdown("</div>", unsafe_allow_html=True)
             
         # Detailed Tabular Section with CSV export option
-        st.markdown("<h4 style='color: #1e1008; font-family: \"Dosis\", sans-serif; font-weight: 800;'>📋 Detailed Historical Meal Waste Log</h4>", unsafe_allow_html=True)
+        st.markdown("<h4 style='color: #ffffff; font-family: \"Dosis\", sans-serif;'>📋 Detailed Historical Meal Waste Log</h4>", unsafe_allow_html=True)
         
         df_full_breakdown = df_historical.groupby(['Day', 'Meal_Type', 'Menu', 'Weather'])[['Attendance', 'Cooked_Qty(kg)', 'Wasted_Qty(kg)']].mean().reset_index()
         df_full_breakdown['Waste_Pct'] = (df_full_breakdown['Wasted_Qty(kg)'] / df_full_breakdown['Cooked_Qty(kg)']) * 100
