@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harvest Zero — Culinary Wastage &amp; Resource Optimizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=JetBrains+Mono:wght@400..600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+
+<body>
+  <canvas id="botanical-canvas" aria-hidden="true"></canvas>
+  <div id="botanical-glow" aria-hidden="true"></div>
+
+  <div class="atelier-shell">
+    <!-- Top Botanical Editorial Header -->
+    <header class="atelier-header">
+      <div class="header-inner">
+        <div class="brand-group">
+          <a href="#optimizer" class="brand-link" data-view="optimizer">
+            <span class="brand-emblem" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M5 19C5 11.5 10.5 6 19 5C18 13.5 12.5 19 5 19Z" stroke="var(--sage)" stroke-width="1.8" stroke-linejoin="round" />
+                <path d="M5 19L13 11" stroke="var(--terracotta)" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span>
+              <span class="brand-title">Harvest Zero</span>
+              <span class="brand-sub">ECO-MESS CULINARY INTELLIGENCE</span>
+            </span>
+          </a>
+
+          <nav class="nav-segment" aria-label="Primary Views">
+            <span class="nav-glide" id="nav-glide" aria-hidden="true"></span>
+            <button type="button" class="nav-btn active" data-view="optimizer">Optimizer</button>
+            <button type="button" class="nav-btn" data-view="benchmark">Benchmark Lab</button>
+            <button type="button" class="nav-btn" data-view="ledger">Shift Ledger</button>
+          </nav>
+        </div>
+
+        <div class="header-meta">
+          <span class="service-pill" id="active-service-badge">Monday &bull; Lunch &bull; Sunny</span>
+          <button type="button" id="btn-fx" class="icon-btn active" title="Toggle Botanical Motion FX">FX</button>
+          <button type="button" id="btn-theme" class="icon-btn" title="Toggle Botanical Light / Deep Moss Dark">☾</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 1: ZERO-WASTE OPTIMIZER                                       -->
+    <!-- ================================================================== -->
+    <main id="view-optimizer" class="view active">
+      <div class="container">
+        <div class="editorial-hero">
+          <div>
+            <span class="mono-eyebrow">CIRCULAR CULINARY RESOURCE INTELLIGENCE</span>
+            <h1 class="editorial-title">Prep-Volume &amp; <em>Wastage</em> Optimizer</h1>
+          </div>
+          <p class="editorial-lead">
+            Calibrate shift-level kitchen batching against campus dining elasticity, weather shifts, and live ML
+            equilibrium optimization.
+          </p>
+        </div>
+
+        <div class="opt-grid">
+          <!-- Left Column: Scenario Planner + Blackboard Menu -->
+          <div class="opt-left">
+            <section class="linen-card">
+              <div class="card-head">
+                <h2 class="card-serif">Shift Scenario Planner</h2>
+                <span class="mono-sm">CALIBRATION</span>
+              </div>
+
+              <div class="field-block">
+                <label class="mono-sm">DAY OF WEEK</label>
+                <div class="chip-grid days" id="day-chips">
+                  <button type="button" class="s-chip active" data-day="Monday">Mon</button>
+                  <button type="button" class="s-chip" data-day="Tuesday">Tue</button>
+                  <button type="button" class="s-chip" data-day="Wednesday">Wed</button>
+                  <button type="button" class="s-chip" data-day="Thursday">Thu</button>
+                  <button type="button" class="s-chip" data-day="Friday">Fri</button>
+                  <button type="button" class="s-chip" data-day="Saturday">Sat</button>
+                  <button type="button" class="s-chip" data-day="Sunday">Sun</button>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <label class="mono-sm">MEAL SERVICE</label>
+                <div class="chip-grid meals" id="meal-chips">
+                  <button type="button" class="s-chip" data-meal="Breakfast">Breakfast</button>
+                  <button type="button" class="s-chip active" data-meal="Lunch">Lunch</button>
+                  <button type="button" class="s-chip" data-meal="Dinner">Dinner</button>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <label class="mono-sm">WEATHER CONDITION</label>
+                <div class="chip-grid weathers" id="weather-chips">
+                  <button type="button" class="s-chip active" data-weather="Sunny">Sunny</button>
+                  <button type="button" class="s-chip" data-weather="Cloudy">Cloudy</button>
+                  <button type="button" class="s-chip" data-weather="Rainy">Rainy</button>
+                </div>
+              </div>
+
+              <div class="hairline"></div>
+
+              <div class="slider-block">
+                <div class="slider-head">
+                  <label for="attendance-slider">Expected Attendance</label>
+                  <span class="mono-val sage" id="attendance-readout">460 diners</span>
+                </div>
+                <input type="range" id="attendance-slider" class="botanical-range" min="300" max="550" step="5" value="460" />
+              </div>
+
+              <div class="slider-block">
+                <div class="slider-head">
+                  <label for="prep-slider">Planned Prep Volume</label>
+                  <span class="mono-val" id="prep-readout">95.0 kg</span>
+                </div>
+                <input type="range" id="prep-slider" class="botanical-range" min="50" max="150" step="0.5" value="95" />
+              </div>
+            </section>
+
+            <!-- Deep Forest Moss Blackboard Menu Card -->
+            <section class="blackboard-card tilt-card">
+              <div class="bb-head">
+                <div>
+                  <span class="mono-sm bb-accent">ACTIVE BLACKBOARD MENU</span>
+                  <h3 class="bb-title" id="bb-shift-title">Monday &bull; Lunch</h3>
+                </div>
+                <span class="bb-badge" id="bb-item-count">4 ITEMS</span>
+              </div>
+              <ul class="bb-menu-list" id="bb-menu-list"></ul>
+            </section>
+          </div>
+
+          <!-- Right Column: Target Solver KPIs + Optimization Curve + Directives -->
+          <div class="opt-right">
+            <!-- Hero Solver KPIs -->
+            <section class="linen-card">
+              <div class="card-head">
+                <div>
+                  <span class="mono-sm sage">ZERO-WASTE TARGET SOLVER</span>
+                  <h2 class="card-serif">Projected Surplus &amp; Optimal Prep Equilibrium</h2>
+                </div>
+                <span class="risk-pill LOW" id="risk-badge">CALIBRATING</span>
+              </div>
+
+              <div class="kpi-row">
+                <div class="kpi-box">
+                  <span class="mono-sm">PREDICTED WASTE</span>
+                  <strong class="kpi-num terracotta" id="kpi-waste-kg">—</strong>
+                  <span class="kpi-sub" id="kpi-waste-pct">—% of batch</span>
+                </div>
+                <div class="kpi-box highlight-box">
+                  <span class="mono-sm sage">OPTIMAL TARGET PREP</span>
+                  <strong class="kpi-num sage" id="kpi-optimal-kg">—</strong>
+                  <span class="kpi-sub" id="kpi-savings-note">Recalibrating...</span>
+                </div>
+                <div class="kpi-box">
+                  <span class="mono-sm">CO₂ BURDEN</span>
+                  <strong class="kpi-num saffron" id="kpi-co2-kg">—</strong>
+                  <span class="kpi-sub" id="kpi-meals-lost">— meals equiv.</span>
+                </div>
+                <div class="kpi-box">
+                  <span class="mono-sm">RECOVERABLE COST</span>
+                  <strong class="kpi-num" id="kpi-cost-inr">—</strong>
+                  <span class="kpi-sub" id="kpi-cv-badge">CV R² —</span>
+                </div>
+              </div>
+
+              <div class="apply-opt-bar">
+                <div>
+                  <span class="mono-sm">EQUILIBRIUM GAIN</span>
+                  <div class="opt-gain-text" id="opt-gain-line">Adjust prep volume to compute potential savings.</div>
+                </div>
+                <button type="button" id="btn-apply-optimal" class="btn-sage momentum-btn">Snap Prep to Optimal →</button>
+              </div>
+            </section>
+
+            <!-- Interactive Waste-vs-Shortage Optimization Curve SVG -->
+            <section class="linen-card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-serif">Waste vs. Shortage Optimization Curve</h3>
+                  <p class="card-sub">Simulated surplus (terracotta) vs unmet diner demand (saffron) across 50–150 kg batches</p>
+                </div>
+                <div class="legend-row">
+                  <span><i class="dot terracotta"></i>Predicted Waste (kg)</span>
+                  <span><i class="dot saffron"></i>Shortage Risk (kg)</span>
+                  <span><i class="dot sage"></i>Optimal Target</span>
+                </div>
+              </div>
+              <div class="curve-host" id="curve-svg-host"></div>
+            </section>
+
+            <!-- Actionable Kitchen Directives -->
+            <section class="linen-card">
+              <div class="card-head">
+                <h3 class="card-serif">Kitchen Prep Directives</h3>
+                <span class="mono-sm">RECOMMENDED ACTIONS</span>
+              </div>
+              <ul class="directives-list" id="directives-list"></ul>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 2: BENCHMARK LAB                                              -->
+    <!-- ================================================================== -->
+    <main id="view-benchmark" class="view">
+      <div class="container">
+        <div class="editorial-hero">
+          <div>
+            <span class="mono-eyebrow">CROSS-VALIDATED ML BENCHMARKING // 540 SHIFTS</span>
+            <h1 class="editorial-title">Benchmark Lab &amp; <em>Elasticity</em> Drivers</h1>
+          </div>
+          <div class="export-actions">
+            <button type="button" id="btn-dl-md" class="btn-sage momentum-btn">⬇ Sustainability Report (.md)</button>
+            <button type="button" id="btn-dl-csv" class="btn-outline momentum-btn">⬇ Raw Dataset (.csv)</button>
+          </div>
+        </div>
+
+        <div class="bm-grid">
+          <section class="linen-card">
+            <div class="card-head">
+              <h2 class="card-serif">5-Fold CV Model Leaderboard</h2>
+              <span class="mono-sm sage" id="bm-best-tag">CHAMPION</span>
+            </div>
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>MODEL</th>
+                  <th class="num">MAE (KG)</th>
+                  <th class="num">RMSE (KG)</th>
+                  <th class="num">CV R²</th>
+                </tr>
+              </thead>
+              <tbody id="bm-tbody"></tbody>
+            </table>
+          </section>
+
+          <section class="linen-card">
+            <div class="card-head">
+              <h2 class="card-serif">Permutation Feature Drivers</h2>
+              <span class="mono-sm">EXPLAINABILITY</span>
+            </div>
+            <div class="drivers-stack" id="bm-drivers"></div>
+          </section>
+        </div>
+
+        <div class="bm-charts-row">
+          <section class="linen-card">
+            <div class="card-head">
+              <h2 class="card-serif">Average Wastage by Day of Week</h2>
+              <span class="mono-sm">WEEKLY FOOTPRINT</span>
+            </div>
+            <div id="day-bar-host" class="bar-host"></div>
+          </section>
+
+          <section class="linen-card">
+            <div class="card-head">
+              <h2 class="card-serif">Weather &amp; Meal Service Impact</h2>
+              <span class="mono-sm">ELASTICITY</span>
+            </div>
+            <div id="weather-meal-host" class="split-bars"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 3: SHIFT LEDGER                                               -->
+    <!-- ================================================================== -->
+    <main id="view-ledger" class="view">
+      <div class="container">
+        <div class="editorial-hero">
+          <div>
+            <span class="mono-eyebrow">HISTORICAL CANTEEN ARCHIVE</span>
+            <h1 class="editorial-title">540-Shift Kitchen <em>Ledger</em></h1>
+          </div>
+          <div class="ledger-filters">
+            <select id="filter-day" class="filter-select" aria-label="Filter Day">
+              <option value="All">All Days</option>
+              <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+              <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+            </select>
+            <select id="filter-meal" class="filter-select" aria-label="Filter Meal">
+              <option value="All">All Meals</option>
+              <option>Breakfast</option><option>Lunch</option><option>Dinner</option>
+            </select>
+            <select id="filter-weather" class="filter-select" aria-label="Filter Weather">
+              <option value="All">All Weather</option>
+              <option>Sunny</option><option>Cloudy</option><option>Rainy</option>
+            </select>
+          </div>
+        </div>
+
+        <section class="linen-card">
+          <div class="card-head">
+            <h2 class="card-serif">Recorded Shifts</h2>
+            <span class="mono-sm" id="ledger-count-label">Showing latest shifts</span>
+          </div>
+          <div class="table-scroll">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>DATE</th>
+                  <th>DAY</th>
+                  <th>MEAL</th>
+                  <th>MENU</th>
+                  <th>WEATHER</th>
+                  <th class="num">DINERS</th>
+                  <th class="num">COOKED (KG)</th>
+                  <th class="num">WASTED (KG)</th>
+                  <th class="num">CO₂ (KG)</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Mobile Bottom Bar -->
+    <nav class="mobile-nav" aria-label="Mobile Navigation">
+      <button type="button" class="m-btn active" data-view="optimizer">Optimizer</button>
+      <button type="button" class="m-btn" data-view="benchmark">Benchmark</button>
+      <button type="button" class="m-btn" data-view="ledger">Ledger</button>
+    </nav>
+  </div>
+
+  <div id="harvest-tooltip" class="harvest-tooltip hidden"></div>
+
+  <script src="/static/effects.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+
+</html>
