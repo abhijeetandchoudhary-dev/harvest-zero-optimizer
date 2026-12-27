@@ -20,8 +20,8 @@ A smart, AI-powered Streamlit application that predicts food wastage in college 
 
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/Food_Wastage_Prediction.git
-cd Food_Wastage_Prediction
+git clone https://github.com/abhijeetandchoudhary-dev/harvest-zero-optimizer.git
+cd harvest-zero-optimizer
 
 # Install dependencies
 pip install -r requirements.txt
