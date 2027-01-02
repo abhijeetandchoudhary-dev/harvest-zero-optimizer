@@ -54,16 +54,8 @@
   }
 
   /* ------------------------------------------------------------------
-     Navigation & Glide Pill
+     Navigation
      ------------------------------------------------------------------ */
-  function moveNavGlide() {
-    const glide = $('#nav-glide');
-    const activeBtn = $('.nav-btn.active');
-    if (!glide || !activeBtn) return;
-    glide.style.width = `${activeBtn.offsetWidth}px`;
-    glide.style.transform = `translateX(${activeBtn.offsetLeft - 3}px)`;
-  }
-
   function switchView(nextView) {
     if (!nextView || state.view === nextView) return;
     state.view = nextView;
@@ -71,7 +63,6 @@
     $$('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${nextView}`));
     $$('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.view === nextView));
     $$('.m-btn').forEach((b) => b.classList.toggle('active', b.dataset.view === nextView));
-    moveNavGlide();
     window.HarvestFX?.animateViewFolio?.(nextView);
 
     if (nextView === 'benchmark' && !state.benchmarkLoaded) {
@@ -81,45 +72,13 @@
     }
   }
 
-  /* ------------------------------------------------------------------
-     Theme & FX Toggles
-     ------------------------------------------------------------------ */
-  function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('harvest_theme', theme);
-    const btn = $('#btn-theme');
-    if (btn) btn.textContent = theme === 'dark' ? '☀' : '☾';
-  }
-
   function initHeaderControls() {
-    const saved = localStorage.getItem('harvest_theme');
-    if (saved === 'dark' || saved === 'light') applyTheme(saved);
-
-    $('#btn-theme')?.addEventListener('click', (e) => {
-      const current = document.documentElement.getAttribute('data-theme') || 'light';
-      const next = current === 'dark' ? 'light' : 'dark';
-      if (window.HarvestFX?.solarHorizonSwap) {
-        window.HarvestFX.solarHorizonSwap(next, e.currentTarget, applyTheme);
-      } else {
-        applyTheme(next);
-      }
-    });
-
-    $('#btn-fx')?.addEventListener('click', (e) => {
-      if (!window.HarvestFX) return;
-      const on = window.HarvestFX.setFxEnabled(!window.HarvestFX.isFxEnabled());
-      e.currentTarget.classList.toggle('active', on);
-    });
-
     $$('.nav-btn, .m-btn, .brand-link').forEach((el) => {
       el.addEventListener('click', (e) => {
         if (el.tagName === 'A') e.preventDefault();
         switchView(el.dataset.view || 'optimizer');
       });
     });
-
-    window.addEventListener('resize', moveNavGlide, { passive: true });
-    requestAnimationFrame(moveNavGlide);
   }
 
   /* ------------------------------------------------------------------
